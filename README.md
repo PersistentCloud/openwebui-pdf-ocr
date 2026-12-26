@@ -119,9 +119,8 @@ tests/           unittest suite and synthetic PDF helper
 
 Workflow image tags:
 
-- Branch and short-SHA tags.
-- `X.Y.Z` and `X.Y` tags for stable `vX.Y.Z` releases.
-- `latest` on the default branch and stable semver tags.
+- `X.Y.Z` and `X.Y` from `[project].version` in `pyproject.toml`.
+- `latest` on the default branch.
 
 The workflow pins actions to full commit SHAs and `.github/dependabot.yml` proposes monthly updates for GitHub Actions and Python dependencies.
 
