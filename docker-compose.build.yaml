@@ -1,0 +1,6 @@
+services:
+  pdf-ocr:
+    image: persistentcloud/openwebui-pdf-ocr:local
+    build:
+      context: .
+      dockerfile: Dockerfile

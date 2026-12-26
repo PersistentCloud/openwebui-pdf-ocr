@@ -1,0 +1,30 @@
+services:
+  pdf-ocr:
+    image: persistentcloud/openwebui-pdf-ocr:latest
+    container_name: ai_pdf_ocr
+    restart: unless-stopped
+    environment:
+      PDF_OCR_API_KEY: ${PDF_OCR_API_KEY}
+      BIFROST_BASE_URL: ${BIFROST_BASE_URL:-http://bifrost:8080/v1}
+      BIFROST_API_KEY: ${BIFROST_API_KEY}
+      OCR_MODEL: ${OCR_MODEL:-auto}
+      OCR_MODELS: ${OCR_MODELS:-deepseek-v4.1-flash,kimi-k3.2-flash}
+      OCR_REASONING_EFFORT: ${OCR_REASONING_EFFORT:-low}
+      OCR_MODEL_CACHE_TTL: "300"
+      PDF_OCR_MAX_PAGES: "30"
+      PDF_OCR_CONCURRENCY: "3"
+      PDF_OCR_GLOBAL_CONCURRENCY: "4"
+      PDF_OCR_DPI: "150"
+      PDF_OCR_MAX_TOKENS: "8192"
+      PDF_OCR_PAGE_TIMEOUT: "120"
+      PDF_OCR_TOTAL_PAGE_TIMEOUT: "180"
+      PDF_OCR_MODEL_ATTEMPTS: "2"
+      PDF_OCR_MIN_TEXT_CHARS: "30"
+    expose:
+      - "8080"
+    networks:
+      - ai
+
+networks:
+  ai:
+    external: true
