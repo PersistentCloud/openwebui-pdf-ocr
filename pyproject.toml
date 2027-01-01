@@ -14,7 +14,7 @@ dependencies = [
     "cryptography==51.0.1",
     "pillow==13.0.0",
     "pypdf==7.4.2",
-    "pypdfium2==5.16.0",
+    "pypdfium2==5.16.1",
 ]
 
 [project.optional-dependencies]
